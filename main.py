@@ -32,6 +32,12 @@ async def predict_intent(input_text: TextInput):
         return {"intent": intent.value, "action": "Routing to Billing and Accounts..."}
     else:
         return {"intent": intent.value, "action": "Routing to General Reception..."}
+    
+@app.get("/train")
+def train_model():
+    # Run the training script to generate the model
+    os.system("python train.py")
+    return {"message": "Training completed. Model updated."}
 
 if __name__ == "__main__":
     uvicorn.run(app, host="0.0.0.0", port=8000)
