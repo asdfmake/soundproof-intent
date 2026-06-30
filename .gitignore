@@ -1,0 +1,31 @@
+# Generated files and directories
+models/
+
+# Virtual Environment
+.venv/
+venv/
+ENV/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# IDE / Editor specific
+.vscode/
+.idea/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info
+
+# OS-specific
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Local settings
+.env
