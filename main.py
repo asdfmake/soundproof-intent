@@ -18,20 +18,20 @@ predictor = IntentPredictor()
 
 class TextInput(BaseModel):
     text: str
+    confidence_threshold: float | None = None
 
 @app.post("/predict_intent")
 async def predict_intent(input_text: TextInput):
-    intent = predictor.get_intent(input_text.text)
+    # Prepare arguments for the get_intent function
+    kwargs = {"text": input_text.text}
+    if input_text.confidence_threshold is not None:
+        kwargs["confidence_threshold"] = input_text.confidence_threshold
+
+    # Get the predicted intent and the confidence score from the predictor
+    intent, confidence = predictor.get_intent(**kwargs)
     
-    # Clean programmatic routing logic
-    if intent == CallCenterIntent.ASKING_CREDIT:
-        return {"intent": intent.value, "action": "Routing to Line of Credit agents..."}
-    elif intent == CallCenterIntent.TECH_SUPPORT:
-        return {"intent": intent.value, "action": "Routing to Internet Diagnostics..."}
-    elif intent == CallCenterIntent.BILLING_DISPUTE:
-        return {"intent": intent.value, "action": "Routing to Billing and Accounts..."}
-    else:
-        return {"intent": intent.value, "action": "Routing to General Reception..."}
+    # Return the intent and the confidence score in the response
+    return {"intent": intent.value, "confidence": confidence}
     
 @app.get("/train")
 def train_model():

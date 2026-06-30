@@ -24,5 +24,12 @@
     "Router flashing red",
     "My app keeps crashing",
     "I cannot log into my account"
+  ],
+  "not_specified": [
+    "Could you repeat that?",
+    "I'm not sure I understand.",
+    "Can you please provide more details?",
+    "I don't have an answer for that.",
+    "Please rephrase your request."
   ]
 }
