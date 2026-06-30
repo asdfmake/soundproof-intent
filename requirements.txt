@@ -1,3 +1,6 @@
-sentence-transformers
-scikit-learn
-joblib
+joblib==1.5.3
+scikit_learn==1.9.0
+sentence_transformers==5.6.0
+fastapi==0.111.0
+pydantic==2.7.1
+uvicorn==0.29.0
