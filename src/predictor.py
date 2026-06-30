@@ -10,7 +10,7 @@ class IntentPredictor:
         # Load the custom trained logic
         self.classifier = joblib.load(model_path)
 
-    def get_intent(self, text: str, confidence_threshold: float = 0.75) -> tuple[CallCenterIntent, float]:
+    def get_intent(self, text: str, confidence_threshold: float = 0.3) -> tuple[CallCenterIntent, float]:
         embedding = self.embedding_model.encode([text])
 
         probabilities = self.classifier.predict_proba(embedding)[0]
@@ -24,7 +24,7 @@ class IntentPredictor:
 
         if max_probability < confidence_threshold:
             print(f"Confidence is below threshold of {confidence_threshold}. Returning 'not_specified'.")
-            return CallCenterIntent.NOT_SPECIFIED, float(max_probability)
+            return CallCenterIntent.NOT_SPECIFIED, max_probability.item()
         
         # Otherwise, return the predicted intent and its confidence
-        return CallCenterIntent(str(predicted_intent_name)), float(max_probability)
+        return CallCenterIntent(str(predicted_intent_name)), max_probability.item()
