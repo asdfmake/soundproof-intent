@@ -1,6 +1,12 @@
 from src.predictor import IntentPredictor
 from src.intents_enum import CallCenterIntent
 import os
+from fastapi import FastAPI
+from pydantic import BaseModel
+import uvicorn
+
+# Initialize FastAPI app
+app = FastAPI()
 
 # Ensure the model exists before starting the app loop
 if not os.path.exists("models/intent_classifier.joblib"):
@@ -10,20 +16,28 @@ if not os.path.exists("models/intent_classifier.joblib"):
 # Initialize once when the server boots
 predictor = IntentPredictor()
 
-def handle_incoming_call_text(user_sentence: str):
-    intent = predictor.get_intent(user_sentence)
+class TextInput(BaseModel):
+    text: str
+
+@app.post("/predict_intent")
+async def predict_intent(input_text: TextInput):
+    intent = predictor.get_intent(input_text.text)
     
     # Clean programmatic routing logic
     if intent == CallCenterIntent.ASKING_CREDIT:
-        return f"Intent detected: {intent.value} -> Action: Routing to Line of Credit agents..."
+        return {"intent": intent.value, "action": "Routing to Line of Credit agents..."}
     elif intent == CallCenterIntent.TECH_SUPPORT:
-        return f"Intent detected: {intent.value} -> Action: Routing to Internet Diagnostics..."
+        return {"intent": intent.value, "action": "Routing to Internet Diagnostics..."}
     elif intent == CallCenterIntent.BILLING_DISPUTE:
-        return f"Intent detected: {intent.value} -> Action: Routing to Billing and Accounts..."
+        return {"intent": intent.value, "action": "Routing to Billing and Accounts..."}
     else:
-        return f"Intent detected: {intent.value} -> Action: Routing to General Reception..."
+        return {"intent": intent.value, "action": "Routing to General Reception..."}
+    
+@app.get("/train")
+def train_model():
+    # Run the training script to generate the model
+    os.system("python train.py")
+    return {"message": "Training completed. Model updated."}
 
 if __name__ == "__main__":
-    # Test runtime examples
-    print(handle_incoming_call_text("Can I get a loan for my business?"))
-    print(handle_incoming_call_text("My wi-fi router is flashing a solid amber light."))
+    uvicorn.run(app, host="0.0.0.0", port=8000)

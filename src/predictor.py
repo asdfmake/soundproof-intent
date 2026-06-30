@@ -13,4 +13,4 @@ class IntentPredictor:
     def get_intent(self, text: str) -> CallCenterIntent:
         embedding = self.embedding_model.encode([text])
         predicted_string = self.classifier.predict(embedding)[0]
-        return CallCenterIntent(predicted_string)
+        return CallCenterIntent(str(predicted_string))
