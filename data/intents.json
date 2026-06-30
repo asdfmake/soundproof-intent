@@ -1,0 +1,28 @@
+{
+  "user_greeting": [
+    "Hello",
+    "Hi there",
+    "Good morning",
+    "Hey, is anyone there?",
+    "Greetings"
+  ],
+  "user_asking_credit": [
+    "I need a loan",
+    "Can I get credit?",
+    "Borrow money",
+    "I want to apply for a line of credit",
+    "How do I get a credit limit increase?"
+  ],
+  "user_billing_dispute": [
+    "Why was I charged?",
+    "My bill is too high",
+    "I see an incorrect charge on my statement",
+    "Can you explain this fee?"
+  ],
+  "user_tech_support": [
+    "Internet is down",
+    "Router flashing red",
+    "My app keeps crashing",
+    "I cannot log into my account"
+  ]
+}
